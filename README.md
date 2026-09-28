@@ -1,38 +1,44 @@
-# Tugas 1 - ConvNet (PyTorch)
+# Tugas GenAI - Repo Mahasiswa
 
 Repo ini dibuat khusus untuk Anda dari template tugas. **Repo ini adalah pengumpulan
 Anda** - dosen menilai langsung dari isi repo ini, jadi jangan hapus/ubah struktur di
 luar yang diminta.
 
-## Langkah kerja
+Ada 2 folder tugas di repo ini. Kerjakan sesuai yang diumumkan dosen (biasanya satu per
+satu, tidak sekaligus):
 
-1. Buka `student_template.ipynb` di Google Colab:
+- `assignment-01-convnet/` - Task 1: ConvNet (PyTorch, CIFAR-10)
+- `assignment-02-autoregressive/` - Task 2: Char-LSTM, PixelRNN, PixelCNN (PyTorch)
+
+## Langkah kerja (berlaku untuk tugas manapun yang sedang dikerjakan)
+
+1. Buka `<folder-tugas>/student_template.ipynb` di Google Colab:
    *File -> Open notebook -> GitHub*, cari repo ini (atau clone repo ini lalu upload
    manual file `.ipynb`-nya ke Colab).
 2. Kerjakan semua cell bertanda `EXERCISE`:
    - Isi `NIM` dan `Nama` (`Nama = "Budi"`, NIM tanpa tanda kutip), bukan `??`.
    - Ganti **semua** `??`. Tidak boleh tersisa satu pun.
    - **Jangan menghapus/mengubah cell yang diberi komentar "JANGAN diubah"** (cell
-     seed) - cell ini menghitung parameter unik dari NIM Anda dan dipakai untuk
-     mengecek keaslian jawaban Anda.
+     seed, misalnya `AUTOGRADESEED01`/`AUTOGRADESEED02`) - cell ini menghitung
+     parameter unik dari NIM Anda dan dipakai untuk mengecek keaslian jawaban Anda.
    - Jangan menghapus/menambah/memindah cell exercise lain, dan jangan mengubah id
-     cell (jangan copy-paste ulang cell dari notebook lain).
+     cell (jangan copy-paste ulang cell dari notebook lain atau dari teman).
 3. Jalankan seluruh notebook di Colab (*Runtime -> Run all*) dan pastikan tidak ada
-   error. Target akurasi setelah 1 epoch (informasi saja, bukan patokan lulus/gagal
-   otomatis di sini): Part 2 barebone ConvNet (>42%), Part 3 Module ConvNet (>45%),
-   Part 4 Sequential ConvNet (>55%).
+   error. Target akurasi/loss ada di masing-masing cell `EXPECTED OUTPUT` di notebook
+   (informasi saja, bukan patokan lulus/gagal otomatis di sini).
 4. **Simpan/unduh notebook dari Colab** (*File -> Download -> Download .ipynb*),
    dengan output hasil eksekusi tetap tersimpan di dalamnya (jangan "Clear all
    outputs" sebelum mengunduh).
-5. **Push file itu ke repo ini**, menimpa `student_template.ipynb` di root repo
+5. **Push file itu ke repo ini**, menimpa `<folder-tugas>/student_template.ipynb`
    (lewat GitHub web UI *Add file -> Upload files*, atau `git add` / `commit` /
    `push` dari lokal jika familiar dengan git). Ini yang jadi pengumpulan Anda.
 6. Push memicu cek otomatis (*Actions* tab di repo ini) yang **hanya mengecek
-   struktur** (placeholder terisi, cell tidak terhapus) - bukan nilai akhir. Kalau
-   gagal, baca pesan errornya, perbaiki, lalu push lagi sebelum tenggat.
-7. Nilai/umpan balik akurasi dan hasil akhir diberikan dosen lewat penilaian batch
-   terpisah setelah tenggat, bukan otomatis dari tab Actions. Tunggu pengumuman
-   dosen soal cara melihat hasil.
+   struktur per folder tugas** (placeholder terisi, cell tidak terhapus) - bukan
+   nilai akhir. Kalau gagal, baca pesan errornya, perbaiki, lalu push lagi sebelum
+   tenggat.
+7. Nilai/umpan balik akurasi/loss dan hasil akhir diberikan dosen lewat penilaian
+   batch terpisah setelah tenggat, bukan otomatis dari tab Actions. Tunggu
+   pengumuman dosen soal cara melihat hasil.
 
 ## Penyebab gagal cek struktur yang umum
 

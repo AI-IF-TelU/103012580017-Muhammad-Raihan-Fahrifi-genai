@@ -15,17 +15,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
+    strategy:
+      fail-fast: false
+      matrix:
+        # Tambahkan folder assignment baru ke daftar ini kalau dosen menambah tugas
+        assignment:
+          - assignment-01-convnet
+          - assignment-02-autoregressive
+
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
 
       - name: Run structure check
-        run: python3 check_structure.py
+        run: python3 check_structure.py ${{ matrix.assignment }}
 
       - name: Post summary
         if: always()
         run: |
-          echo "## Hasil cek struktur" >> "$GITHUB_STEP_SUMMARY"
+          echo "## Hasil cek struktur - ${{ matrix.assignment }}" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "Ini hanya cek struktur notebook (placeholder & identitas), bukan nilai akhir." >> "$GITHUB_STEP_SUMMARY"
-          echo "Akurasi model akan dinilai terpisah secara batch oleh dosen." >> "$GITHUB_STEP_SUMMARY"
+          echo "Akurasi/loss model akan dinilai terpisah secara batch oleh dosen." >> "$GITHUB_STEP_SUMMARY"
