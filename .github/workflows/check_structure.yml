@@ -22,6 +22,7 @@ jobs:
         assignment:
           - assignment-01-convnet
           - assignment-02-autoregressive
+          - assignment-03-network-viz
 
     steps:
       - name: Checkout repo

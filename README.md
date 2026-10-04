@@ -1,44 +1,91 @@
-# Tugas GenAI - Repo Mahasiswa
+# Tugas GenAI - Template Mahasiswa
 
-Repo ini dibuat khusus untuk Anda dari template tugas. **Repo ini adalah pengumpulan
-Anda** - dosen menilai langsung dari isi repo ini, jadi jangan hapus/ubah struktur di
-luar yang diminta.
+## Cara mendapatkan repo Anda sendiri dari template ini
 
-Ada 2 folder tugas di repo ini. Kerjakan sesuai yang diumumkan dosen (biasanya satu per
-satu, tidak sekaligus):
+**Jangan kerjakan langsung di repo template ini.** Anda harus membuat salinan
+repo ini dulu, lalu bekerja di salinan Anda sendiri. Begini caranya:
 
-- `assignment-01-convnet/` - Task 1: ConvNet (PyTorch, CIFAR-10)
-- `assignment-02-autoregressive/` - Task 2: Char-LSTM, PixelRNN, PixelCNN (PyTorch)
+1. Pastikan Anda sudah login GitHub dan sudah di-invite jadi anggota organisasi
+   `AI-IF-TelU` (cek email/notifikasi GitHub Anda, klik accept kalau belum).
+2. Buka halaman repo ini: **https://github.com/AI-IF-TelU/genai-assignment-template**
+3. Klik tombol hijau **`Use this template`** di kanan atas, lalu pilih
+   **`Create a new repository`**.
+4. Di form yang muncul:
+   - **Owner**: pilih `AI-IF-TelU` (organisasi), **bukan** akun pribadi Anda.
+   - **Repository name**: ikuti format yang diminta dosen (tanyakan ke dosen
+     kalau belum diumumkan, misalnya `NIM-nama-genai`).
+   - **Visibility**: pilih **Private**.
+   - Klik **Create repository**.
+5. Repo baru akan muncul di `https://github.com/AI-IF-TelU/<nama-repo-Anda>`.
+   **Inilah repo Anda** - dosen menilai langsung dari isi repo ini, jadi semua
+   pekerjaan (semua tugas, Task 1/2/3/dst) dikerjakan dan di-push ke repo ini,
+   bukan ke repo template.
 
-## Langkah kerja (berlaku untuk tugas manapun yang sedang dikerjakan)
+Kalau tombol `Use this template` tidak muncul atau Anda tidak bisa membuka
+repo ini sama sekali, kemungkinan Anda belum di-invite atau undangannya belum
+di-accept - hubungi dosen, jangan coba akses lewat cara lain.
 
-1. Buka `<folder-tugas>/student_template.ipynb` di Google Colab:
-   *File -> Open notebook -> GitHub*, cari repo ini (atau clone repo ini lalu upload
-   manual file `.ipynb`-nya ke Colab).
+## Daftar tugas
+
+Repo hasil `Use this template` Anda berisi beberapa folder tugas. Kerjakan
+sesuai yang diumumkan dosen (biasanya satu per satu, tidak sekaligus):
+
+| Folder | Tugas |
+|---|---|
+| `assignment-01-convnet/` | Task 1 - ConvNet (PyTorch, CIFAR-10) |
+| `assignment-02-autoregressive/` | Task 2 - Char-LSTM, PixelRNN, PixelCNN (PyTorch) |
+| `assignment-03-network-viz/` | Task 3 - Saliency Maps, Class Visualization, Fooling Images (SqueezeNet) + RNN Hidden Activation (DistilBERT) |
+
+## Langkah mengerjakan tiap tugas
+
+Lakukan ini di **repo Anda sendiri** (hasil `Use this template`), bukan di
+repo template.
+
+1. Buka `<folder-tugas>/student_template.ipynb` **dari repo Anda** di Google
+   Colab: *File -> Open notebook -> GitHub*, cari repo Anda (bukan
+   `genai-assignment-template`) - atau clone repo Anda lalu upload manual
+   file `.ipynb`-nya ke Colab.
 2. Kerjakan semua cell bertanda `EXERCISE`:
    - Isi `NIM` dan `Nama` (`Nama = "Budi"`, NIM tanpa tanda kutip), bukan `??`.
    - Ganti **semua** `??`. Tidak boleh tersisa satu pun.
-   - **Jangan menghapus/mengubah cell yang diberi komentar "JANGAN diubah"** (cell
-     seed, misalnya `AUTOGRADESEED01`/`AUTOGRADESEED02`) - cell ini menghitung
-     parameter unik dari NIM Anda dan dipakai untuk mengecek keaslian jawaban Anda.
-   - Jangan menghapus/menambah/memindah cell exercise lain, dan jangan mengubah id
-     cell (jangan copy-paste ulang cell dari notebook lain atau dari teman).
-3. Jalankan seluruh notebook di Colab (*Runtime -> Run all*) dan pastikan tidak ada
-   error. Target akurasi/loss ada di masing-masing cell `EXPECTED OUTPUT` di notebook
-   (informasi saja, bukan patokan lulus/gagal otomatis di sini).
-4. **Simpan/unduh notebook dari Colab** (*File -> Download -> Download .ipynb*),
-   dengan output hasil eksekusi tetap tersimpan di dalamnya (jangan "Clear all
-   outputs" sebelum mengunduh).
-5. **Push file itu ke repo ini**, menimpa `<folder-tugas>/student_template.ipynb`
-   (lewat GitHub web UI *Add file -> Upload files*, atau `git add` / `commit` /
-   `push` dari lokal jika familiar dengan git). Ini yang jadi pengumpulan Anda.
-6. Push memicu cek otomatis (*Actions* tab di repo ini) yang **hanya mengecek
-   struktur per folder tugas** (placeholder terisi, cell tidak terhapus) - bukan
-   nilai akhir. Kalau gagal, baca pesan errornya, perbaiki, lalu push lagi sebelum
+   - **Jangan menghapus/mengubah cell yang diberi komentar "JANGAN diubah"**
+     (cell seed, misalnya `AUTOGRADESEED01`/`02`/`03`) - cell ini menghitung
+     parameter unik dari NIM Anda dan dipakai untuk mengecek keaslian jawaban
+     Anda. Lihat tabel di bawah untuk tahu apa yang dipersonalisasi di tiap
+     tugas.
+   - Jangan menghapus/menambah/memindah cell exercise lain, dan jangan ubah
+     id cell (jangan copy-paste ulang cell dari notebook lain atau dari
+     teman).
+3. Jalankan seluruh notebook di Colab (*Runtime -> Run all*) dan pastikan
+   tidak ada error. Target akurasi/loss ada di masing-masing cell
+   `EXPECTED OUTPUT` di notebook (informasi saja, bukan patokan lulus/gagal
+   otomatis di sini).
+4. **Simpan/unduh notebook dari Colab** (*File -> Download -> Download
+   .ipynb*), dengan output hasil eksekusi tetap tersimpan di dalamnya (jangan
+   "Clear all outputs" sebelum mengunduh).
+5. **Push file itu ke repo Anda sendiri**, menimpa
+   `<folder-tugas>/student_template.ipynb` (lewat GitHub web UI *Add file ->
+   Upload files*, atau `git add` / `commit` / `push` dari lokal kalau sudah
+   terbiasa pakai git). Ini yang jadi pengumpulan Anda - tidak ada langkah
+   submit terpisah.
+6. Push memicu cek otomatis (tab **Actions** di repo Anda) yang **hanya
+   mengecek struktur per folder tugas** (placeholder terisi, cell tidak
+   terhapus) - bukan nilai akhir. Kalau gagal (tanda silang merah), klik run
+   yang gagal untuk baca pesan errornya, perbaiki, lalu push lagi sebelum
    tenggat.
-7. Nilai/umpan balik akurasi/loss dan hasil akhir diberikan dosen lewat penilaian
-   batch terpisah setelah tenggat, bukan otomatis dari tab Actions. Tunggu
-   pengumuman dosen soal cara melihat hasil.
+7. Nilai/umpan balik akurasi/loss dan hasil akhir diberikan dosen lewat
+   penilaian batch terpisah setelah tenggat, **bukan** otomatis dari tab
+   Actions (centang hijau di Actions cuma berarti struktur notebook sudah
+   benar, bukan nilai Anda bagus). Tunggu pengumuman dosen soal cara melihat
+   hasil.
+
+### Apa yang dipersonalisasi per NIM di tiap tugas
+
+| Tugas | Cell seed | Yang dipersonalisasi |
+|---|---|---|
+| Task 1 | `AUTOGRADESEED01` | `channel_1`/`channel_2` di Part 4.2 |
+| Task 2 | `AUTOGRADESEED02` | `embedding_dim`/`hidden_dim` di Part 1 (Char-LSTM) |
+| Task 3 | `AUTOGRADESEED03` | `TARGET_CLASS_ID` di Part 4 (Fooling Images) - kelas ImageNet yang wajib Anda jadikan target |
 
 ## Penyebab gagal cek struktur yang umum
 
