@@ -35,6 +35,66 @@ sesuai yang diumumkan dosen (biasanya satu per satu, tidak sekaligus):
 | `assignment-02-autoregressive/` | Task 2 - Char-LSTM, PixelRNN, PixelCNN (PyTorch) |
 | `assignment-03-network-viz/` | Task 3 - Saliency Maps, Class Visualization, Fooling Images (SqueezeNet) + RNN Hidden Activation (DistilBERT) |
 
+## Mendapatkan tugas baru (Task 4 dst.) tanpa bikin repo baru
+
+Kalau dosen menambah folder assignment baru di template ini (misal
+`assignment-04-xxx/`) setelah Anda sudah punya repo sendiri, **Anda tidak
+perlu bikin repo baru / `Use this template` lagi**. Repo Anda sekarang sudah
+berisi pekerjaan Task 1-3, jadi cukup "tarik" folder baru itu ke repo Anda
+yang sudah ada:
+
+### Cara A - pakai git (direkomendasikan, aman walau sudah banyak file yang Anda ubah)
+
+Jalankan di terminal, di dalam clone lokal repo Anda (sekali per repo, lewati
+langkah 1-2 kalau sudah pernah):
+
+```bash
+# 1. Clone repo Anda sendiri (kalau belum ada secara lokal)
+git clone https://github.com/AI-IF-TelU/<nama-repo-Anda>.git
+cd <nama-repo-Anda>
+
+# 2. Tambahkan repo template sebagai remote tambahan (sekali saja)
+git remote add template https://github.com/AI-IF-TelU/genai-assignment-template.git
+
+# 3. Setiap kali dosen mengumumkan ada tugas baru:
+git fetch template
+git merge template/main --allow-unrelated-histories -m "Sync tugas baru dari template"
+```
+
+Langkah 3 akan menambahkan folder tugas baru secara otomatis **tanpa
+menyentuh folder tugas lama yang sudah Anda kerjakan**. Kemungkinan besar
+Git akan melaporkan **conflict** pada file yang sudah pernah Anda ubah
+(misalnya `assignment-01-convnet/student_template.ipynb` yang sudah Anda
+isi) - itu normal dan aman, bukan berarti rusak. Selesaikan dengan:
+
+```bash
+# Untuk tiap file conflict yang MEMANG sudah Anda kerjakan, pertahankan versi Anda:
+git checkout --ours -- <path-file-yang-conflict>
+git add <path-file-yang-conflict>
+
+# Setelah semua conflict diselesaikan:
+git commit
+git push
+```
+
+(Sudah diuji: folder tugas baru masuk bersih tanpa conflict, dan file yang
+sudah Anda kerjakan tetap utuh setelah `--ours` - yang conflict cuma file
+yang memang Anda ubah, folder lama yang belum disentuh tidak akan konflik.)
+
+### Cara B - tanpa git, lewat GitHub web UI (kalau tidak familiar git)
+
+1. Buka folder tugas baru di repo template:
+   `https://github.com/AI-IF-TelU/genai-assignment-template/tree/main/assignment-04-xxx`
+   (nama folder sesuai pengumuman dosen).
+2. Buka tiap file di folder itu, klik tombol **Download raw file** untuk
+   menyimpannya ke komputer Anda (minimal `student_template.ipynb`).
+3. Di repo Anda sendiri, klik **Add file -> Upload files**, lalu di kotak
+   path tujuan ketik nama folder tugas baru (misal `assignment-04-xxx/`)
+   sebelum nama file, lalu commit.
+
+Cara B hanya menyalin file yang Anda unduh - kalau folder tugas baru punya
+banyak file pendukung, Cara A (git) lebih praktis.
+
 ## Langkah mengerjakan tiap tugas
 
 Lakukan ini di **repo Anda sendiri** (hasil `Use this template`), bukan di
