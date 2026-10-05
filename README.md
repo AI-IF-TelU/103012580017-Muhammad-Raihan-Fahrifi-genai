@@ -3,7 +3,7 @@
 ## Cara mendapatkan repo Anda sendiri dari template ini
 
 **Jangan kerjakan langsung di repo template ini.** Anda harus membuat salinan
-repo ini dulu, lalu bekerja di salinan Anda sendiri. Begini caranya:
+repo ini dulu, lalu bekerja di salinan Anda sendiri.
 
 1. Pastikan Anda sudah login GitHub dan sudah di-invite jadi anggota organisasi
    `AI-IF-TelU` (cek email/notifikasi GitHub Anda, klik accept kalau belum).
@@ -12,8 +12,7 @@ repo ini dulu, lalu bekerja di salinan Anda sendiri. Begini caranya:
    **`Create a new repository`**.
 4. Di form yang muncul:
    - **Owner**: pilih `AI-IF-TelU` (organisasi), **bukan** akun pribadi Anda.
-   - **Repository name**: ikuti format yang diminta dosen (tanyakan ke dosen
-     kalau belum diumumkan, misalnya `NIM-nama-genai`).
+   - **Repository name**: ikuti `NIM-nama-genai`.
    - **Visibility**: pilih **Private**.
    - Klik **Create repository**.
 5. Repo baru akan muncul di `https://github.com/AI-IF-TelU/<nama-repo-Anda>`.
