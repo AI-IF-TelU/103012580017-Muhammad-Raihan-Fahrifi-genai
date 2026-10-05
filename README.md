@@ -67,16 +67,32 @@ repo template.
    Upload files*, atau `git add` / `commit` / `push` dari lokal kalau sudah
    terbiasa pakai git). Ini yang jadi pengumpulan Anda - tidak ada langkah
    submit terpisah.
-6. Push memicu cek otomatis (tab **Actions** di repo Anda) yang **hanya
-   mengecek struktur per folder tugas** (placeholder terisi, cell tidak
-   terhapus) - bukan nilai akhir. Kalau gagal (tanda silang merah), klik run
-   yang gagal untuk baca pesan errornya, perbaiki, lalu push lagi sebelum
-   tenggat.
-7. Nilai/umpan balik akurasi/loss dan hasil akhir diberikan dosen lewat
-   penilaian batch terpisah setelah tenggat, **bukan** otomatis dari tab
-   Actions (centang hijau di Actions cuma berarti struktur notebook sudah
-   benar, bukan nilai Anda bagus). Tunggu pengumuman dosen soal cara melihat
-   hasil.
+6. Push memicu cek otomatis (tab **Actions** di repo Anda), dua tahap
+   berurutan per folder tugas:
+   1. **Cek struktur** - placeholder `??` sudah diganti semua, identitas
+      terisi, cell tidak terhapus. Cepat (hitungan detik).
+   2. **Quick check** - kalau cek struktur lolos, notebook Anda dijalankan
+      beneran, tapi cuma bagian yang "murah" (definisi fungsi exercise +
+      sanity-check bawaan notebook yang pakai data/iterasi kecil). Ini
+      **mendeteksi bug logika** (salah formula, salah dimensi tensor, dll)
+      yang tidak ketahuan dari cek struktur saja - karena cek struktur cuma
+      baca teks, tidak pernah benar-benar menjalankan kode Anda. Training
+      penuh (yang makan waktu lama) **tidak** dijalankan di sini, jadi
+      quick check tetap cepat (biasanya di bawah 1 menit).
+   Kalau salah satu gagal (tanda silang merah), klik run yang gagal untuk
+   baca pesan errornya - pesannya menyebutkan persis exercise/cell mana yang
+   bermasalah dan error aslinya (mis. `NameError`, `RuntimeError: shape
+   mismatch`, dst). Perbaiki, lalu push lagi sebelum tenggat.
+7. **Quick check lolos bukan berarti nilai Anda bagus** - itu cuma
+   mengonfirmasi exercise Anda jalan tanpa error pada skala kecil. Akurasi/
+   loss sesungguhnya (training penuh/skala besar) tetap dinilai dosen lewat
+   penilaian batch terpisah setelah tenggat, bukan otomatis dari tab
+   Actions. Tunggu pengumuman dosen soal cara melihat hasil.
+
+   Catatan: quick check tidak selalu bisa mengecek 100% exercise (ada
+   beberapa bagian yang hanya praktis dicek lewat training penuh, misalnya
+   Part 4.2 di Task 1 yang menggabungkan arsitektur + training dalam satu
+   cell) - lolos quick check itu sinyal bagus, tapi bukan jaminan mutlak.
 
 ### Apa yang dipersonalisasi per NIM di tiap tugas
 
@@ -94,6 +110,19 @@ repo template.
 | `Cell exercise berikut hilang/terhapus` | Cell exercise terhapus/id berubah; ambil ulang dari template, jangan copy-paste manual dari notebook lain |
 | `NIM belum diisi` / `Nama belum diisi` | Isi cell identitas dengan benar |
 | `Cell identitas tidak ditemukan` | Cell NIM/Nama terhapus |
+
+## Penyebab gagal quick check yang umum
+
+Quick check gagal dengan pesan `[GAGAL] Quick check berhenti di: <nama exercise> (cell id: ...)`
+diikuti error Python asli. Beberapa yang sering muncul:
+
+| Error | Arti |
+|---|---|
+| `NameError: name 'NIM' is not defined` | Cell identitas belum dijalankan/terhapus - cek ulang cell `NIM`/`Nama` |
+| `RuntimeError: ... shape ...` / `size mismatch` | Dimensi tensor salah - cek urutan argumen (mis. `gather(1, ...)` bukan `gather(0, ...)`), urutan matrix multiplication, atau parameter `kernel_size`/`padding` |
+| `AssertionError` dari cell `AUTOGRADECHECK...` | Sanity check bawaan notebook gagal - baca pesan assert-nya, biasanya menyebutkan nilai yang diharapkan vs yang didapat |
+| `AttributeError: 'NoneType' object has no attribute ...` | Ada baris yang lupa diisi (variabel masih `None` bawaan Python, bukan hasil pemanggilan fungsi) |
+| Error lain (`TypeError`, `IndexError`, dst) | Baca traceback-nya - biasanya menunjuk tepat ke baris exercise yang salah |
 
 ## Aturan penggunaan AI
 

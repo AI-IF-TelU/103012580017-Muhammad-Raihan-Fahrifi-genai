@@ -1,0 +1,9 @@
+nbclient
+nbformat
+ipykernel
+numpy
+matplotlib
+transformers
+seaborn
+scipy
+pillow
