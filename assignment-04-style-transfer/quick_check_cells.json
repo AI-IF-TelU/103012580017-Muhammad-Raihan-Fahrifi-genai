@@ -1,6 +1,6 @@
 [
-  {"id": "S5yg44U8cZzk", "label": "Identitas (NIM/Nama)"},
-  {"id": "AUTOGRADESEED04", "label": "Cell seed (NIM)"},
+  {"id": "S5yg44U8cZzk", "label": "Identitas (103012580017/Muhammad Raihan Fahrifi)"},
+  {"id": "AUTOGRADESEED04", "label": "Cell seed (103012580017)"},
   {"id": "F2s9tmfkhhTu", "label": "Import libraries"},
   {"id": "5t1E3E9MwZO-", "label": "preprocess()"},
   {"id": "90RVUlwswvkv", "label": "deprocess() & rescale()"},
