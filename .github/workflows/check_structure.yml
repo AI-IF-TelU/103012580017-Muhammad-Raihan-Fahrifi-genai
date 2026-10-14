@@ -24,6 +24,7 @@ jobs:
           - assignment-02-autoregressive
           - assignment-03-network-viz
           - assignment-04-style-transfer
+          - assignment-05-vae
 
     steps:
       - name: Checkout repo
@@ -46,6 +47,9 @@ jobs:
       - name: Install dependencies
         if: success()
         run: |
+          # graphviz binary (dot) dibutuhkan torchview untuk render diagram arsitektur
+          # (assignment-05-vae dst.) - paket pip "graphviz" cuma wrapper Python-nya.
+          sudo apt-get update -y && sudo apt-get install -y graphviz
           python -m pip install --upgrade pip
           pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
