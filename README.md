@@ -36,15 +36,17 @@ sesuai yang diumumkan dosen (biasanya satu per satu, tidak sekaligus):
 | `assignment-03-network-viz/` | Task 3 - Saliency Maps, Class Visualization, Fooling Images (SqueezeNet) + RNN Hidden Activation (DistilBERT) |
 | `assignment-04-style-transfer/` | Task 4 - Neural Style Transfer (SqueezeNet) |
 | `assignment-05-vae/` | Task 5 - Convolutional AutoEncoder & Variational AutoEncoder (MNIST) |
+| `assignment-06-gan/` | Task 6 - Generative Adversarial Network: Vanilla GAN, LS-GAN, DC-GAN (MNIST) |
 
-## Mendapatkan tugas baru (Task 6 dst.) tanpa bikin repo baru
+## Mendapatkan tugas baru (Task 7 dst.) tanpa bikin repo baru
 
 Kalau dosen menambah folder assignment baru di template ini (misal
-`assignment-06-xxx/` - persis seperti yang terjadi saat Task 4 dan Task 5,
-`assignment-04-style-transfer/` dan `assignment-05-vae/`, ditambahkan
-setelah tugas-tugas sebelumnya sudah berjalan) setelah Anda sudah punya
-repo sendiri, **Anda tidak perlu bikin repo baru / `Use this template`
-lagi**. Repo Anda sekarang sudah berisi pekerjaan tugas sebelumnya, jadi
+`assignment-07-xxx/` - persis seperti yang terjadi saat Task 4, 5, dan 6,
+`assignment-04-style-transfer/`, `assignment-05-vae/`, dan
+`assignment-06-gan/`, ditambahkan setelah tugas-tugas sebelumnya sudah
+berjalan) setelah Anda sudah punya repo sendiri, **Anda tidak perlu bikin
+repo baru / `Use this template` lagi**. Repo Anda sekarang sudah berisi
+pekerjaan tugas sebelumnya, jadi
 cukup "tarik" folder baru itu ke repo Anda yang sudah ada:
 
 ### Cara A - pakai git (direkomendasikan, aman walau sudah banyak file yang Anda ubah)
@@ -88,12 +90,12 @@ yang memang Anda ubah, folder lama yang belum disentuh tidak akan konflik.)
 ### Cara B - tanpa git, lewat GitHub web UI (kalau tidak familiar git)
 
 1. Buka folder tugas baru di repo template:
-   `https://github.com/AI-IF-TelU/genai-assignment-template/tree/main/assignment-06-xxx`
+   `https://github.com/AI-IF-TelU/genai-assignment-template/tree/main/assignment-07-xxx`
    (nama folder sesuai pengumuman dosen).
 2. Buka tiap file di folder itu, klik tombol **Download raw file** untuk
    menyimpannya ke komputer Anda (minimal `student_template.ipynb`).
 3. Di repo Anda sendiri, klik **Add file -> Upload files**, lalu di kotak
-   path tujuan ketik nama folder tugas baru (misal `assignment-06-xxx/`)
+   path tujuan ketik nama folder tugas baru (misal `assignment-07-xxx/`)
    sebelum nama file, lalu commit.
 
 Cara B hanya menyalin file yang Anda unduh - kalau folder tugas baru punya
@@ -167,6 +169,7 @@ repo template.
 | Task 3 | `AUTOGRADESEED03` | `TARGET_CLASS_ID` di Part 4 (Fooling Images) - kelas ImageNet yang wajib Anda jadikan target |
 | Task 4 | `AUTOGRADESEED04` | `CONTENT_WEIGHT_MULT` di sanity check `AUTOGRADECHECK04` - pengali `content_weight` unik (params1/2/3 yang hasil visualnya dibandingkan ke Expected Output TIDAK dipersonalisasi) |
 | Task 5 | `AUTOGRADESEED05` | `BETA_MULT` di sanity check `AUTOGRADECHECK05` - pengali bobot KL (beta) unik (training 50 epoch Part 1/2 TIDAK dipersonalisasi, supaya Train/Val Loss semua mahasiswa bisa dibandingkan ke Expected Output yang sama) |
+| Task 6 | `AUTOGRADESEED06` | `GEN_LOSS_MULT` di sanity check `AUTOGRADECHECK06` - pengali loss generator unik (training 10 epoch Part 1/2/3 TIDAK dipersonalisasi, supaya hasil gambar semua mahasiswa bisa dibandingkan ke Expected Output yang sama) |
 
 ## Penyebab gagal cek struktur yang umum
 
