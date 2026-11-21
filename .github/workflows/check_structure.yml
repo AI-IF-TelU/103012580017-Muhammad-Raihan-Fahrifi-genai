@@ -27,6 +27,7 @@ jobs:
           - assignment-05-vae
           - assignment-06-gan
           - assignment-07-transformer
+          - assignment-09-captioning
 
     steps:
       - name: Checkout repo
