@@ -26,6 +26,9 @@ jobs:
           - assignment-04-style-transfer
           - assignment-05-vae
           - assignment-06-gan
+          - assignment-07-transformer
+          - assignment-08-llm
+          - assignment-09-captioning
 
     steps:
       - name: Checkout repo

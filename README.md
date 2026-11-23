@@ -37,13 +37,17 @@ sesuai yang diumumkan dosen (biasanya satu per satu, tidak sekaligus):
 | `assignment-04-style-transfer/` | Task 4 - Neural Style Transfer (SqueezeNet) |
 | `assignment-05-vae/` | Task 5 - Convolutional AutoEncoder & Variational AutoEncoder (MNIST) |
 | `assignment-06-gan/` | Task 6 - Generative Adversarial Network: Vanilla GAN, LS-GAN, DC-GAN (MNIST) |
+| `assignment-07-transformer/` | Task 7 - Attention & Transformer Architecture (RNN+Bahdanau Attention vs Transformer, Machine Translation EN->ID) |
+| `assignment-08-llm/` | Task 8 - Large Language Models (GPT-2 decoding, Qwen2.5-1.5B-Instruct chatbot, ICL, LoRA fine-tuning, RAG from scratch) |
+| `assignment-09-captioning/` | Task 9 - Image Captioning (CaptioningRNN/LSTM/Transformer di atas fitur VGG16-fc7-PCA COCO) |
 
-## Mendapatkan tugas baru (Task 7 dst.) tanpa bikin repo baru
+## Mendapatkan tugas baru (Task 10 dst.) tanpa bikin repo baru
 
 Kalau dosen menambah folder assignment baru di template ini (misal
-`assignment-07-xxx/` - persis seperti yang terjadi saat Task 4, 5, dan 6,
-`assignment-04-style-transfer/`, `assignment-05-vae/`, dan
-`assignment-06-gan/`, ditambahkan setelah tugas-tugas sebelumnya sudah
+`assignment-10-xxx/` - persis seperti yang terjadi saat Task 4-9,
+`assignment-04-style-transfer/`, `assignment-05-vae/`, `assignment-06-gan/`,
+`assignment-07-transformer/`, `assignment-08-llm/`, dan
+`assignment-09-captioning/`, ditambahkan setelah tugas-tugas sebelumnya sudah
 berjalan) setelah Anda sudah punya repo sendiri, **Anda tidak perlu bikin
 repo baru / `Use this template` lagi**. Repo Anda sekarang sudah berisi
 pekerjaan tugas sebelumnya, jadi
@@ -90,12 +94,12 @@ yang memang Anda ubah, folder lama yang belum disentuh tidak akan konflik.)
 ### Cara B - tanpa git, lewat GitHub web UI (kalau tidak familiar git)
 
 1. Buka folder tugas baru di repo template:
-   `https://github.com/AI-IF-TelU/genai-assignment-template/tree/main/assignment-07-xxx`
+   `https://github.com/AI-IF-TelU/genai-assignment-template/tree/main/assignment-10-xxx`
    (nama folder sesuai pengumuman dosen).
 2. Buka tiap file di folder itu, klik tombol **Download raw file** untuk
    menyimpannya ke komputer Anda (minimal `student_template.ipynb`).
 3. Di repo Anda sendiri, klik **Add file -> Upload files**, lalu di kotak
-   path tujuan ketik nama folder tugas baru (misal `assignment-07-xxx/`)
+   path tujuan ketik nama folder tugas baru (misal `assignment-10-xxx/`)
    sebelum nama file, lalu commit.
 
 Cara B hanya menyalin file yang Anda unduh - kalau folder tugas baru punya
@@ -170,6 +174,9 @@ repo template.
 | Task 4 | `AUTOGRADESEED04` | `CONTENT_WEIGHT_MULT` di sanity check `AUTOGRADECHECK04` - pengali `content_weight` unik (params1/2/3 yang hasil visualnya dibandingkan ke Expected Output TIDAK dipersonalisasi) |
 | Task 5 | `AUTOGRADESEED05` | `BETA_MULT` di sanity check `AUTOGRADECHECK05` - pengali bobot KL (beta) unik (training 50 epoch Part 1/2 TIDAK dipersonalisasi, supaya Train/Val Loss semua mahasiswa bisa dibandingkan ke Expected Output yang sama) |
 | Task 6 | `AUTOGRADESEED06` | `GEN_LOSS_MULT` di sanity check `AUTOGRADECHECK06` - pengali loss generator unik (training 10 epoch Part 1/2/3 TIDAK dipersonalisasi, supaya hasil gambar semua mahasiswa bisa dibandingkan ke Expected Output yang sama) |
+| Task 7 | `AUTOGRADESEED07` | `NUM_HEADS_OWN` di sanity check `AUTOGRADECHECK07` - jumlah attention head unik di {2,4,8} (training RNN/Transformer utama tetap `NUM_HEADS=4`, TIDAK dipersonalisasi, supaya loss/BLEU semua mahasiswa bisa dibandingkan ke Expected Output yang sama) |
+| Task 8 | `AUTOGRADESEED08` | `TOP_K_OWN` di sanity check `AUTOGRADECHECK08` - nilai `top_k` unik di {10,20,30,40,50} (generate_text/chatbot/classify_sentiment/dst. utama TIDAK dipersonalisasi, supaya outputnya bisa dibandingkan ke Expected Output yang sama) |
+| Task 9 | `AUTOGRADESEED09` | `HIDDEN_DIM_OWN` di sanity check `AUTOGRADECHECK09` - hidden_dim unik di {64,96,128,160,192} (training 6 model utama pakai hidden_dim/wordvec_dim standar sesuai instruksi tiap cell, TIDAK dipersonalisasi, supaya loss semua mahasiswa bisa dibandingkan ke Expected Output yang sama) |
 
 ## Penyebab gagal cek struktur yang umum
 
