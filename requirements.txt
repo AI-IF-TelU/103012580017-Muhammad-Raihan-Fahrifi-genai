@@ -12,3 +12,8 @@ imageio
 torchinfo
 torchview
 graphviz
+# dipakai assignment-08 (peft LoRA, sentence-transformers RAG) dan assignment-09 (h5py dataset, gdown COCO)
+peft
+sentence-transformers
+h5py
+gdown
